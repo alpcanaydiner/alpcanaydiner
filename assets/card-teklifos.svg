@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="190" viewBox="0 0 400 190" role="img" aria-label="TeklifOS: Hızlı teklif ve proforma sistemi; dakikalar içinde PDF teklif.">
+  <title>TeklifOS</title>
+  <defs>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="190">
+      <stop offset="0" stop-color="#FBBF24"/><stop offset=".35" stop-color="#FBBF24" stop-opacity="0"/><stop offset=".65" stop-color="#F472B6" stop-opacity="0"/><stop offset="1" stop-color="#F472B6"/>
+      <animateTransform attributeName="gradientTransform" type="rotate" from="0 200.0 95.0" to="360 200.0 95.0" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1"><stop offset="0" stop-color="#FBBF24" stop-opacity=".22"/><stop offset="1" stop-color="#FBBF24" stop-opacity="0"/></radialGradient>
+  </defs>
+  <style>
+    .title { font: 700 24px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; fill: #F8FAFC; }
+    .desc { font: 400 15px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; fill: #94A3B8; }
+    .tag { font: 600 12px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace; }
+    .float { animation: float 4s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-4px); } }
+  </style>
+  <rect x="1" y="1" width="398" height="188" rx="18" fill="#0D1117"/>
+  <rect x="1" y="1" width="398" height="188" rx="18" fill="url(#glow)" transform="scale(1)"/>
+  <rect x="1" y="1" width="398" height="188" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+  <rect x="1" y="1" width="398" height="188" rx="18" fill="none" stroke="url(#edge)" stroke-width="2"/>
+  <g class="float"><rect x="24" y="26" width="44" height="44" rx="12" fill="#FBBF24" fill-opacity=".14"/><g fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M37 36h12l6 6v18h-18z"/><path d="M49 36v6h6M41 49h10M41 54h7"/></g></g>
+  <text x="82" y="57" class="title">TeklifOS</text>
+  <text x="24" y="102" class="desc">Hızlı teklif ve proforma sistemi;</text><text x="24" y="124" class="desc">dakikalar içinde PDF teklif.</text>
+  <rect x="24" y="146" width="44.2" height="24" rx="12" fill="#FBBF24" fill-opacity=".12"/><text x="46.1" y="162.5" text-anchor="middle" class="tag" fill="#FBBF24">PHP</text><rect x="76.2" y="146" width="59.0" height="24" rx="12" fill="#FBBF24" fill-opacity=".12"/><text x="105.7" y="162.5" text-anchor="middle" class="tag" fill="#FBBF24">MySQL</text><rect x="143.2" y="146" width="44.2" height="24" rx="12" fill="#FBBF24" fill-opacity=".12"/><text x="165.29999999999998" y="162.5" text-anchor="middle" class="tag" fill="#FBBF24">PDF</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140" viewBox="0 0 1200 140" role="img" aria-label="Görüşmek üzere">
+  <defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset=".5" stop-color="#A78BFA"/><stop offset="1" stop-color="#F472B6"/></linearGradient></defs>
+  <style>
+    .w { animation: slide linear infinite; }
+    .w1 { animation-duration: 14s; } .w2 { animation-duration: 9s; animation-direction: reverse; } .w3 { animation-duration: 20s; }
+    @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-400px); } }
+    .bye { font: 600 16px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace; fill: #94A3B8; }
+  </style>
+  <path class="w w1" d="M0 70 q100.0 -18 200.0 0 t200.0 0 q100.0 -18 200.0 0 t200.0 0 q100.0 -18 200.0 0 t200.0 0 q100.0 -18 200.0 0 t200.0 0 q100.0 -18 200.0 0 t200.0 0 q100.0 -18 200.0 0 t200.0 0 q100.0 -18 200.0 0 t200.0 0 V140 H0 Z" fill="url(#wg)" opacity=".25"/>
+  <path class="w w2" d="M0 88 q100.0 -14 200.0 0 t200.0 0 q100.0 -14 200.0 0 t200.0 0 q100.0 -14 200.0 0 t200.0 0 q100.0 -14 200.0 0 t200.0 0 q100.0 -14 200.0 0 t200.0 0 q100.0 -14 200.0 0 t200.0 0 q100.0 -14 200.0 0 t200.0 0 V140 H0 Z" fill="url(#wg)" opacity=".35"/>
+  <path class="w w3" d="M0 104 q100.0 -10 200.0 0 t200.0 0 q100.0 -10 200.0 0 t200.0 0 q100.0 -10 200.0 0 t200.0 0 q100.0 -10 200.0 0 t200.0 0 q100.0 -10 200.0 0 t200.0 0 q100.0 -10 200.0 0 t200.0 0 q100.0 -10 200.0 0 t200.0 0 V140 H0 Z" fill="url(#wg)" opacity=".6"/>
+</svg>
