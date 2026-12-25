@@ -1,5 +1,6 @@
 """Generates the animated SVGs for the GitHub profile README."""
 import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xml.sax.saxutils import escape
 
 OUT = sys.argv[1]
@@ -29,7 +30,7 @@ def typing_steps(text, t0, per_char, cw):
 
 # ---------------------------------------------------------------- header
 def header():
-    W, H = 1200, 340
+    W, H = 1200, 440
     phrases = [
         "Full-stack web geliştirici",
         "PHP ile e-ticaret sistemleri kuruyorum",
@@ -37,7 +38,7 @@ def header():
         "Yüzüm Batı'ya, sırtım Doğu'ya dönük.",
     ]
     fs, cw = 22, 13.2
-    x0, y0 = 80, 232
+    x0, y0 = 80, 262
     type_c, hold, del_c, gap = 0.055, 2.2, 0.022, 0.35
     slots = []
     t = 0.3
@@ -69,20 +70,20 @@ def header():
         <animate attributeName="x" dur="{total}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{cur_keys}" values="{cur_vals}"/></rect>
     </g>''')
 
-    # orbit ornament on the right
-    cx, cy = 985, 170
-    orbit = f'''
-  <g transform="translate({cx} {cy})">
-    <circle r="118" class="ring" stroke-dasharray="2 10"/>
-    <circle r="84" class="ring"/>
-    <circle r="50" class="ring" stroke-dasharray="4 6"/>
-    <g class="spin slow"><circle cx="118" r="5" fill="#5EEAD4"/><circle cx="-118" r="3" fill="#A78BFA" opacity=".7"/></g>
-    <g class="spin mid"><circle cy="-84" r="6" fill="#F472B6"/><circle cy="84" r="3" fill="#5EEAD4" opacity=".6"/></g>
-    <g class="spin fast"><circle cx="50" r="4" fill="#FBBF24"/></g>
-    <circle r="30" fill="url(#coreGrad)" class="core"/>
-    <text y="7" text-anchor="middle" class="mono-mark">AA</text>
-  </g>'''
-
+    # spinning ASCII globe + starfield
+    import random, globe
+    gcx, gcy = 900, 214
+    g_defs, g_css, g_body = globe.svg_fragment(gcx, gcy)
+    rnd = random.Random(7)
+    stars = []
+    for k in range(110):
+        sx, sy = rnd.uniform(10, W - 10), rnd.uniform(10, H - 10)
+        if (sx - gcx) ** 2 + (sy - gcy) ** 2 < 235 ** 2:
+            continue
+        ch = rnd.choice("..··+*")
+        tw = f' style="animation-delay:-{rnd.uniform(0, 4):.2f}s;animation-duration:{rnd.uniform(2.5, 5):.2f}s"' if rnd.random() < 0.45 else ""
+        stars.append(f'<text x="{sx:.0f}" y="{sy:.0f}" class="st{" tw" if tw else ""}"{tw}>{ch}</text>')
+    stars = "".join(stars)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Alpcan Aydıner — full-stack web geliştirici">
   <title>Alpcan Aydıner</title>
   <defs>
@@ -94,6 +95,7 @@ def header():
     <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".04"/></pattern>
     <clipPath id="frame"><rect width="{W}" height="{H}" rx="22"/></clipPath>
+    {g_defs}
     {"".join(r.split("</clipPath>")[0] + "</clipPath>" for r in rows)}
   </defs>
   <style>
@@ -112,6 +114,10 @@ def header():
     .rise {{ animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }}
     .d1 {{ animation-delay: .15s; }} .d2 {{ animation-delay: .3s; }}
     .dot {{ animation: pulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }}
+    .st {{ font: 600 12px {MONO}; fill: #64748B; }}
+    .tw {{ animation: tw 3s ease-in-out infinite; }}
+    @keyframes tw {{ 50% {{ fill: #E2E8F0; opacity: .25; }} }}
+    {g_css}
     @keyframes blink {{ 50% {{ opacity: 0; }} }}
     @keyframes spin {{ to {{ transform: rotate(360deg); }} }}
     @keyframes pulse {{ 50% {{ transform: scale(1.12); opacity: .85; }} }}
@@ -120,24 +126,19 @@ def header():
   </style>
   <g clip-path="url(#frame)">
     <rect width="{W}" height="{H}" fill="#0B0F17"/>
-    <g filter="url(#blur)" opacity=".55">
-      <circle class="blob" cx="250" cy="60" r="160" fill="#7C3AED"/>
-      <circle class="blob b2" cx="700" cy="320" r="170" fill="#0EA5E9"/>
-      <circle class="blob b3" cx="1050" cy="40" r="150" fill="#DB2777"/>
-    </g>
-    <rect width="{W}" height="{H}" fill="url(#grid)"/>
-    <g class="rise"><text x="{x0}" y="100" class="hello">// merhaba, ben</text></g>
-    <g class="rise d1"><text x="{x0 - 3}" y="170" class="name" fill="url(#nameGrad)">Alpcan Aydıner</text></g>
+    {stars}
+    <g class="rise"><text x="{x0}" y="130" class="hello">// merhaba, ben</text></g>
+    <g class="rise d1"><text x="{x0 - 3}" y="200" class="name" fill="url(#nameGrad)">Alpcan Aydıner</text></g>
     <text x="{x0 - 26}" y="{y0}" class="sub" fill="#5EEAD4" style="fill:#5EEAD4">›</text>
     <g class="rise d2" transform="translate(0 0)">
-      <rect x="{x0}" y="270" width="200" height="34" rx="17" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".12"/>
-      <circle class="dot" cx="{x0 + 20}" cy="287" r="5" fill="#34D399"/>
-      <text x="{x0 + 34}" y="292" class="chip">Freelance · Amasya, TR</text>
-      <rect x="{x0 + 212}" y="270" width="150" height="34" rx="17" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".12"/>
-      <text x="{x0 + 287}" y="292" class="chip" text-anchor="middle">alpcan.net.tr ↗</text>
+      <rect x="{x0}" y="300" width="200" height="34" rx="17" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".12"/>
+      <circle class="dot" cx="{x0 + 20}" cy="317" r="5" fill="#34D399"/>
+      <text x="{x0 + 34}" y="322" class="chip">Freelance · Amasya, TR</text>
+      <rect x="{x0 + 212}" y="300" width="150" height="34" rx="17" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".12"/>
+      <text x="{x0 + 287}" y="322" class="chip" text-anchor="middle">alpcan.net.tr ↗</text>
     </g>
     {"".join(r.split("</clipPath>")[1] for r in rows)}
-    {orbit}
+    {g_body}
   </g>
   <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="22" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
 </svg>'''

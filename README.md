@@ -1,5 +1,5 @@
 <a href="https://alpcan.net.tr">
-  <img src="./assets/header.svg?v=4" width="100%" alt="Alpcan Aydıner — full-stack web geliştirici" />
+  <img src="./assets/header.svg?v=5" width="100%" alt="Alpcan Aydıner — full-stack web geliştirici" />
 </a>
 
 <p align="center">
@@ -12,16 +12,16 @@
 
 <br />
 
-<img src="./assets/terminal.svg?v=4" width="100%" alt="whoami: Alpcan Aydıner — freelance geliştirici & araştırmacı" />
+<img src="./assets/terminal.svg?v=5" width="100%" alt="whoami: Alpcan Aydıner — freelance geliştirici & araştırmacı" />
 
 <br />
 
 ## ✦ Ürettiklerim
 
 <p align="center">
-  <img src="./assets/card-vitrinos.svg?v=4" width="32%" alt="VitrinOS — temalanabilir e-ticaret altyapısı" />
-  <img src="./assets/card-teklifos.svg?v=4" width="32%" alt="TeklifOS — teklif ve proforma sistemi" />
-  <img src="./assets/card-alpcanai.svg?v=4" width="32%" alt="alpcan.ai — Türkçe prompt kütüphanesi" />
+  <img src="./assets/card-vitrinos.svg?v=5" width="32%" alt="VitrinOS — temalanabilir e-ticaret altyapısı" />
+  <img src="./assets/card-teklifos.svg?v=5" width="32%" alt="TeklifOS — teklif ve proforma sistemi" />
+  <img src="./assets/card-alpcanai.svg?v=5" width="32%" alt="alpcan.ai — Türkçe prompt kütüphanesi" />
 </p>
 
 ## ✦ Araç kutusu
@@ -33,9 +33,9 @@
 ## ✦ Katkı yılanı
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alpcanaydiner/alpcanaydiner/output/github-snake-dark.svg?v=4" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/alpcanaydiner/alpcanaydiner/output/github-snake.svg?v=4" />
-  <img src="https://raw.githubusercontent.com/alpcanaydiner/alpcanaydiner/output/github-snake-dark.svg?v=4" width="100%" alt="Katkı grafiğini yiyen yılan animasyonu" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alpcanaydiner/alpcanaydiner/output/github-snake-dark.svg?v=5" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/alpcanaydiner/alpcanaydiner/output/github-snake.svg?v=5" />
+  <img src="https://raw.githubusercontent.com/alpcanaydiner/alpcanaydiner/output/github-snake-dark.svg?v=5" width="100%" alt="Katkı grafiğini yiyen yılan animasyonu" />
 </picture>
 
-<img src="./assets/footer.svg?v=4" width="100%" alt="" />
+<img src="./assets/footer.svg?v=5" width="100%" alt="" />
